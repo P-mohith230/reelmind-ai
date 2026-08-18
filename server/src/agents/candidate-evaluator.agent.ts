@@ -304,9 +304,26 @@ export function getFallbackYouTubeEvaluation(
     };
   });
 
+  const defaultCand: YouTubeCandidate = {
+    id: 'tIvCjH2ETzo',
+    title: 'SQL vs NoSQL is the WRONG Question (System Design Tips)',
+    channelTitle: 'Hello Interview',
+    description: 'System design interview tips on database trade-offs.',
+    durationSeconds: 58,
+    viewCount: 150000,
+    likeCount: 9500,
+    publishedAt: '2024-01-15T00:00:00Z',
+    thumbnailUrl: 'https://i.ytimg.com/vi/tIvCjH2ETzo/hqdefault.jpg',
+    videoUrl: 'https://www.youtube.com/shorts/tIvCjH2ETzo',
+    embedUrl: 'https://www.youtube.com/embed/tIvCjH2ETzo',
+    source: 'youtube_live',
+    searchQuery: 'system design fundamentals',
+    isShortForm: true
+  };
+
   const approved = enrichedEvaluations.filter(e => e.isApproved).sort((a, b) => (b.finalScore || 0) - (a.finalScore || 0));
   const championEval = approved[0] || enrichedEvaluations[0];
-  const championCand = candidates.find(c => c.id === championEval.candidateId) || candidates[0];
+  const championCand = candidates.find(c => c.id === championEval?.candidateId) || candidates[0] || defaultCand;
 
   const interestLower = latentInterest.inferredLatentInterest.toLowerCase();
   let category: 'DSA' | 'LLD' | 'HLD' | 'Cloud' | 'AI' | 'Cybersecurity' = 'HLD';

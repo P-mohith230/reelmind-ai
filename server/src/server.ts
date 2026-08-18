@@ -39,8 +39,10 @@ const PORT = process.env.PORT || 3000;
 
 // Security & Performance Middleware
 app.use(helmet({
-  contentSecurityPolicy: false, // Allow YouTube thumbnail embeds
-  crossOriginEmbedderPolicy: false
+  contentSecurityPolicy: false, // Allow YouTube thumbnail & iframe embeds
+  crossOriginEmbedderPolicy: false,
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' }
 }));
 app.use(compression());
 app.use(cors({
@@ -49,6 +51,14 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json({ limit: '1mb' }));
+
+// Global Security Response Headers
+app.use((req, res, next) => {
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  next();
+});
 
 // Rate Limiting (Prevent API abuse / DoS)
 const apiLimiter = rateLimit({

@@ -63,4 +63,20 @@ describe('Stage 4: Candidate Quality & Anti-Hype Judge Agent', () => {
     expect(result.promptWarsPayload.category).toBeDefined();
     expect(result.promptWarsPayload.difficulty).toBeDefined();
   });
+
+  it('should produce deterministic fallback evaluations when Gemini is unavailable', () => {
+    const fallback = getFallbackYouTubeEvaluation(sampleLatentInterest, sampleCandidates, 'test_trigger');
+    expect(fallback).toBeDefined();
+    expect(fallback.evaluations.length).toBe(2);
+    expect(fallback.championCandidate).toBeDefined();
+    expect(fallback.promptWarsPayload.recommendedTechReel).toBeDefined();
+    expect(fallback.promptWarsPayload.whyThisRecommendation).toContain('distributed systems architecture');
+  });
+
+  it('should handle empty candidates array gracefully with fallback champion', () => {
+    const fallback = getFallbackYouTubeEvaluation(sampleLatentInterest, [], 'empty');
+    expect(fallback).toBeDefined();
+    expect(fallback.championCandidate).toBeDefined();
+    expect(fallback.evaluations.length).toBe(0);
+  });
 });

@@ -8,19 +8,19 @@ import { SessionService } from '../../core/services/session.service';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="reel-card-container" *ngIf="reel">
+    <div class="reel-card-container" *ngIf="reel" role="region" [attr.aria-label]="'Reel: ' + reel.title">
       <!-- Top Badges -->
       <div class="reel-header-overlay">
         <div class="creator-pill">
-          <div class="avatar" [style.background]="getAvatarGradient()">
+          <div class="avatar" [style.background]="getAvatarGradient()" [attr.aria-label]="'Creator avatar for ' + reel.creator">
             {{ reel.creator.charAt(1).toUpperCase() }}
           </div>
           <div class="creator-info">
             <span class="handle">{{ reel.creator }}</span>
-            <span class="verified material-symbols-outlined">verified</span>
+            <span class="verified material-symbols-outlined" aria-label="Verified creator">verified</span>
           </div>
         </div>
-        <div class="category-chip" [ngClass]="reel.category.toLowerCase()">
+        <div class="category-chip" [ngClass]="reel.category.toLowerCase()" role="status" [attr.aria-label]="'Category: ' + reel.category">
           {{ reel.category }}
         </div>
       </div>
@@ -275,10 +275,12 @@ import { SessionService } from '../../core/services/session.service';
       </div>
 
       <!-- Right-Side Floating Actions -->
-      <div class="floating-action-rail">
+      <div class="floating-action-rail" role="toolbar" aria-label="Reel interaction controls">
         <button 
           class="action-btn like" 
           [class.active]="session.getInteraction(reel.id)?.didLike"
+          [attr.aria-pressed]="!!session.getInteraction(reel.id)?.didLike"
+          [attr.aria-label]="(session.getInteraction(reel.id)?.didLike ? 'Unlike' : 'Like') + ' reel: ' + reel.title"
           title="Toggle Like"
           (click)="onAction('LIKE')">
           <span class="material-symbols-outlined icon">
@@ -290,6 +292,8 @@ import { SessionService } from '../../core/services/session.service';
         <button 
           class="action-btn rewatch" 
           [class.active]="session.getInteraction(reel.id)?.didRewatch"
+          [attr.aria-pressed]="!!session.getInteraction(reel.id)?.didRewatch"
+          [attr.aria-label]="(session.getInteraction(reel.id)?.didRewatch ? 'Remove rewatch from' : 'Rewatch') + ' reel: ' + reel.title"
           title="Trigger Rewatch Signal"
           (click)="onAction('REWATCH')">
           <span class="material-symbols-outlined icon" [class.spinning]="session.getInteraction(reel.id)?.didRewatch">
@@ -301,6 +305,8 @@ import { SessionService } from '../../core/services/session.service';
         <button 
           class="action-btn save" 
           [class.active]="session.getInteraction(reel.id)?.didSave"
+          [attr.aria-pressed]="!!session.getInteraction(reel.id)?.didSave"
+          [attr.aria-label]="(session.getInteraction(reel.id)?.didSave ? 'Unsave' : 'Save') + ' reel: ' + reel.title"
           title="Save to Library"
           (click)="onAction('SAVE')">
           <span class="material-symbols-outlined icon">
@@ -312,6 +318,7 @@ import { SessionService } from '../../core/services/session.service';
         <button 
           class="action-btn next" 
           title="Next Reel"
+          aria-label="Advance to next reel"
           (click)="session.nextReel()">
           <span class="material-symbols-outlined icon">arrow_downward</span>
           <span class="count">Next</span>
