@@ -3,12 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "description": "Google ReelMind - Understand your scroll. Discover your next technology interest.",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
     "dev": "npm run start:all",
     "start:all": "node scripts/start-all.js",
     "start:client": "npm --prefix client start",
     "start:server": "npm --prefix server run dev",
     "start": "node server/dist/server.js",
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "postinstall": "npm --prefix client install && npm --prefix server install",
     "build:client": "npm --prefix client run build",
     "build:server": "npm --prefix server run build",
     "build": "npm run build:client && npm run build:server",

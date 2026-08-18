@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "buildCommand": "npm run build:client",
+  "installCommand": "npm --prefix client install && npm --prefix server install",
+  "buildCommand": "npm --prefix client run build",
   "outputDirectory": "client/dist/client/browser",
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "http://localhost:3000/api/$1"
+      "destination": "/api"
     },
     {
       "source": "/(.*)",
