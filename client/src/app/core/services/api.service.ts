@@ -8,7 +8,18 @@ import { ReelDocument, PipelineExecutionResult, InterestGraph, ReelInteraction }
 })
 export class ApiService {
   private http = inject(HttpClient);
-  private baseUrl = 'http://localhost:3000/api';
+  
+  private get baseUrl(): string {
+    if (typeof window !== 'undefined') {
+      // If running on Angular dev server (port 4200), point to local Express backend (port 3000)
+      if (window.location.port === '4200') {
+        return 'http://localhost:3000/api';
+      }
+      // In production / Cloud Run / custom domain, use relative origin
+      return `${window.location.origin}/api`;
+    }
+    return 'http://localhost:3000/api';
+  }
 
   getFeedReels(limit: number = 20, preset?: string, category?: string): Observable<{ reels: ReelDocument[]; total: number; preset: string; category?: string }> {
     let url = `${this.baseUrl}/reels/feed?limit=${limit}`;

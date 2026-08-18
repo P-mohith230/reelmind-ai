@@ -8,9 +8,12 @@
     "start:all": "node scripts/start-all.js",
     "start:client": "npm --prefix client start",
     "start:server": "npm --prefix server run dev",
+    "start": "node server/dist/server.js",
     "build:client": "npm --prefix client run build",
     "build:server": "npm --prefix server run build",
-    "build": "npm run build:server && npm run build:client",
+    "build": "npm run build:client && npm run build:server",
+    "test": "npm --prefix server test",
+    "test:coverage": "npm --prefix server run test:coverage",
     "test:pipeline": "npm --prefix server test"
   }
 }

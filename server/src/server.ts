@@ -19,6 +19,8 @@
  * @see {@link ../docs/01-PRD.md} Product Requirements Document
  */
 import express, { Request, Response } from 'express';
+import path from 'path';
+import fs from 'fs';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import helmet from 'helmet';
@@ -263,6 +265,33 @@ app.get('/api/sessions/:sessionId/graph', (req: Request, res: Response) => {
   res.json(session.lastResult.graph);
 });
 
+// Production Static Client Hosting (Single-Container Fullstack Support)
+const possibleClientPaths = [
+  path.join(__dirname, '../../client/dist/client/browser'),
+  path.join(__dirname, '../client/dist/client/browser'),
+  path.join(__dirname, '../../client/dist/client'),
+  path.join(process.cwd(), 'client/dist/client/browser'),
+  path.join(process.cwd(), 'dist/client/browser'),
+  path.join(process.cwd(), 'public')
+];
+
+const clientDistPath = possibleClientPaths.find(p => fs.existsSync(p));
+if (clientDistPath) {
+  app.use(express.static(clientDistPath));
+  // All non-API routes fallback to index.html for SPA routing
+  app.get('*', (req: Request, res: Response, next) => {
+    if (req.path.startsWith('/api')) {
+      return next();
+    }
+    const indexPath = path.join(clientDistPath, 'index.html');
+    if (fs.existsSync(indexPath)) {
+      res.sendFile(indexPath);
+    } else {
+      next();
+    }
+  });
+}
+
 // Start Server when run directly
 if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => {
@@ -270,6 +299,10 @@ if (process.env.NODE_ENV !== 'test') {
     console.log(`🚀 Google ReelMind Server listening on port ${PORT}`);
     console.log(`🌐 Gemini Live Mode: ${isGeminiConfigured() ? '✅ ACTIVE' : '⚠️ Fallback Demo Mode'}`);
     console.log(`📍 Endpoint: http://localhost:${PORT}/api/health`);
+    if (clientDistPath) {
+      console.log(`🖥️ Serving Client SPA from: ${clientDistPath}`);
+    }
     console.log(`==================================================\n`);
   });
 }
+

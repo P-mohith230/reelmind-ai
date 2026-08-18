@@ -15,6 +15,9 @@ export function isGeminiConfigured(): boolean {
 }
 
 export function getGeminiModel(modelPreference: string = 'gemini-3.6-flash'): GenerativeModel | null {
+  if (process.env.DISABLE_GEMINI_IN_TESTS === 'true') {
+    return null;
+  }
   if (!genAI) {
     if (apiKey) {
       genAI = new GoogleGenerativeAI(apiKey);

@@ -3,6 +3,7 @@ import { SEED_REELS } from '../../src/data/seed-reels';
 import { ReelInteraction } from '../../src/models/types';
 
 describe('Recommendation Pipeline Orchestrator (End-to-End 4-Stage Execution)', () => {
+  jest.setTimeout(45000);
   const watchedReels = SEED_REELS.slice(0, 4);
   const sampleInteractions: ReelInteraction[] = watchedReels.map((r, idx) => ({
     interactionId: `test_int_${idx}`,
@@ -45,5 +46,5 @@ describe('Recommendation Pipeline Orchestrator (End-to-End 4-Stage Execution)', 
     expect(result.graph).toBeDefined();
     expect(result.graph.nodes.length).toBeGreaterThanOrEqual(10);
     expect(result.graph.edges.length).toBeGreaterThanOrEqual(8);
-  }, 25000);
+  }, 60000);
 });

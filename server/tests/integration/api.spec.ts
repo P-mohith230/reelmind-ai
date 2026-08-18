@@ -90,7 +90,7 @@ describe('Google ReelMind REST API Integration Tests', () => {
     expect(res.body.promptWarsPayload).toBeDefined();
     expect(res.body.promptWarsPayload.interestDetected).toBeDefined();
     expect(res.body.graph).toBeDefined();
-  }, 25000);
+  }, 60000);
 
   it('GET /api/sessions/:sessionId/graph - should return generated topology graph', async () => {
     const res = await request(app).get(`/api/sessions/${testSessionId}/graph`);

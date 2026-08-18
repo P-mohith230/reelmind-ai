@@ -1,0 +1,16 @@
+node_modules
+client/node_modules
+server/node_modules
+client/dist
+server/dist
+.git
+.gitignore
+*.md
+docs
+.agents
+.gemini
+coverage
+server/coverage
+*.log
+.env
+server/.env
