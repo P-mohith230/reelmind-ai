@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.npm/
+package-lock.json
+
+# Build outputs
+client/dist/
+server/dist/
+*.js.map
+
+# Environment variables (contains API keys)
+server/.env
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test & Coverage
+coverage/
+server/coverage/
+.nyc_output/
+
+# Angular cache
+client/.angular/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Agents / AI
+.agents/
+.gemini/
